@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Чуть лучше</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #101827;
+  color: white;
+  font-family: -apple-system, sans-serif;
+}
+main {
+  max-width: 600px;
+  margin: auto;
+  padding: 35px 20px;
+}
+h1 { font-size: 34px; }
+p { color: #c5d0df; line-height: 1.6; }
+textarea {
+  width: 100%;
+  height: 160px;
+  padding: 15px;
+  font-size: 17px;
+  border-radius: 15px;
+  border: 1px solid #506078;
+  background: #202d40;
+  color: white;
+}
+button {
+  margin-top: 15px;
+  padding: 15px 22px;
+  border: none;
+  border-radius: 14px;
+  background: #91e4c4;
+  color: #102020;
+  font-size: 17px;
+  font-weight: bold;
+}
+#reply {
+  margin-top: 25px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+</style>
+</head>
+<body>
+<main>
+<h1>Чуть лучше 🌱</h1>
+<p>Здесь можно выговориться.
+Без осуждения и лишних вопросов.</p>
+<textarea id="message"
+placeholder="Расскажи, что происходит..."></textarea>
+<br>
+<button onclick="send()">Отправить</button>
+<button onclick="voice()">🎙️ Голосом</button>
+<div id="reply"></div>
+<p style="font-size:12px">
+Пока это тестовая версия с простыми ответами,
+а не полноценный искусственный интеллект.
+</p>
+</main>
+<script>
+function send() {
+ const text = document.getElementById("message").value.trim();
+ const reply = document.getElementById("reply");
+ if (!text) {
+   reply.textContent = "Напиши хотя бы пару слов ❤️";
+   return;
+ }
+ reply.textContent =
+  "Спасибо, что поделился. ❤️\n\n" +
+  "Я тебя слышу. Давай попробуем разобраться " +
+  "вместе. Что сейчас беспокоит сильнее всего?";
+}
+function voice() {
+ const Speech = window.SpeechRecognition ||
+                window.webkitSpeechRecognition;
+ if (!Speech) {
+   alert("Используй микрофон на клавиатуре iPhone.");
+   return;
+ }
+ const recognition = new Speech();
+ recognition.lang = "ru-RU";
+ recognition.onresult = function(event) {
+   document.getElementById("message").value =
+     event.results[0][0].transcript;
+ };
+ recognition.onerror = function() {
+   alert("Не удалось включить микрофон.");
+ };
+ recognition.start();
+}
+</script>
+</body>
+</html>
